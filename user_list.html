@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User List</title>
+</head>
+<body>
+    <p><a href="/">Home</a> &raquo; Users</p>
+    <h1>User List</h1>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Created At</th>
+            </tr>
+        </thead>
+        <tbody>
+        {{ range . }}
+            <tr>
+                <td>{{.ID}}</td>
+                <td>{{.Name}}</td>
+                <td>{{.CreatedAt.Local.Format "02/01/2006 15:04:05"}}</td>
+            </tr>
+        {{ end }}
+        </tbody>
+    </table>
+</body>
+</html>
